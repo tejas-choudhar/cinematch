@@ -3,6 +3,10 @@
 Content-based recommender that finds movies by **what they're about** (plot text), using
 live data from the TMDB API. No ratings, no static dataset — new releases work immediately.
 
+**Live demo:** [CineMatch](https://cinematchshows.streamlit.app/)
+
+**Project status:** Completed college mini project.
+
 ## Pipeline
 | Step | What happens | File |
 |------|--------------|------|
@@ -69,3 +73,9 @@ python test_client.py     # checks the API key can never leak into error message
   scored 100% on genre, so it stopped discriminating. Genre is now only a boost on plot similarity.
 - **Design choices worth explaining:** `min_df=2` (terms in a single plot can't create a match,
   they only dilute scores) and domain stopwords ("must", "find", "young"…).
+
+## Known limitations
+- Recommendations depend on available movie plot descriptions.
+- TF-IDF has limited semantic understanding.
+- Recommendation relevance varies across movies.
+- Performance depends on TMDB API availability.
